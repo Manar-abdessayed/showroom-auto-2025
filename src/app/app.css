@@ -1,0 +1,15 @@
+.container{
+    padding-top: 20px;
+    justify-content: center;
+}
+
+img{
+    width: 200px;
+}
+.row{
+    justify-content: center;
+}
+p{
+    text-align: justify;
+    color: green;
+}

@@ -1,0 +1,242 @@
+/* ===== VARIABLES ===== */
+:root {
+  --primary-color: #27ae60;
+  --primary-dark: #219653;
+  --primary-light: #d5f2e3;
+  --secondary-color: #2c3e50;
+  --light-color: #ffffff;
+  --gray-light: #f8f9fa;
+  --gray-medium: #95a5a6;
+  --shadow: 0 4px 15px rgba(0,0,0,0.1);
+  --transition: all 0.3s ease;
+}
+
+/* ===== HEADER PRINCIPAL ===== */
+.showroom-header {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header principal */
+.main-header {
+  background: white;
+  padding: 20px 0;
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Logo */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--secondary-color);
+  margin: 0;
+  line-height: 1;
+}
+
+.brand-name .highlight {
+  color: var(--primary-color);
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: var(--gray-medium);
+  margin: 5px 0 0 0;
+  font-style: italic;
+}
+
+/* Navigation - SANS TRIANGLE */
+.nav-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  padding: 10px 20px;
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  border-radius: 5px;
+  position: relative;
+  /* Pas de pseudo-éléments */
+}
+
+.nav-link::before,
+.nav-link::after {
+  display: none; /* Assure que les triangles sont cachés */
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+.nav-link.active {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+  /* Option: soulignement simple à la place du triangle */
+  border-bottom: 3px solid white;
+}
+
+/* Bouton contact */
+.contact-button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.contact-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
+}
+
+/* Bannière principale */
+.main-banner {
+  background: linear-gradient(green, rgba(44, 62, 80, 0.95));
+  color: white;
+  padding: 60px 0 40px 0;
+  text-align: center;
+}
+
+.banner-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.banner-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.banner-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* Stats simples */
+.simple-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .nav-menu {
+    order: 2;
+    margin-top: 20px;
+  }
+  
+  .contact-button {
+    order: 3;
+    margin-top: 20px;
+  }
+  
+  .banner-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .nav-link {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+  
+  .banner-title {
+    font-size: 1.8rem;
+  }
+  
+  .banner-subtitle {
+    font-size: 1rem;
+  }
+  
+  .simple-stats {
+    gap: 15px;
+  }
+  
+  .stat {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-section {
+    align-items: center;
+  }
+  
+  .brand-name {
+    font-size: 1.6rem;
+  }
+  
+  .nav-menu {
+    width: 100%;
+  }
+  
+  .nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+  }
+  
+  .contact-button {
+    width: 100%;
+  }
+}
+
